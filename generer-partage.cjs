@@ -1,7 +1,7 @@
 /* Crée partage/<identifiant>/ (page + vignette 1200 × 630) pour chaque chapitre, à partir de chapitres.json.
    GitHub le lance tout seul après chaque envoi (.github/workflows/vignettes.yml). À la main : node generer-partage.cjs (Google Chrome nécessaire). */
-const fs=require('fs'),os=require('os'),path=require('path'),{execFileSync}=require('child_process');
-const VERSION=1,racine=__dirname,lire=f=>fs.readFileSync(path.join(racine,f)),config=JSON.parse(lire('chapitres.json'));
+const fs=require('fs'),os=require('os'),path=require('path'),{execFileSync,spawn}=require('child_process');
+const VERSION=2,racine=__dirname,lire=f=>fs.readFileSync(path.join(racine,f)),config=JSON.parse(lire('chapitres.json'));
 const {validateConfig}=require('./validation.js'),erreurs=validateConfig(config);if(erreurs.length){console.error(erreurs.join('\n'));process.exit(1);}
 const site=lire('index.html').toString().match(/property="og:url" content="([^"]+)"/)[1];
 const h=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -25,19 +25,29 @@ const dessin=async d=>{
   y+=taille*1.12+8;x.fillStyle='#f4efe5';x.font=taille+'px Anton';x.fillText(d.nom,X,y);
   y+=54;x.fillStyle='#b9b3a6';let v=30;do{x.font='500 '+v+'px '+corps;v--;}while(x.measureText(d.lieu).width>L);x.fillText(d.lieu,X,y);
   y+=28;x.fillStyle=d.teinte;x.fillRect(X,y,90,5);y+=56;x.fillStyle='#f4efe5';x.font='600 38px '+corps;for(const q of lignes){x.fillText(q,X,y);y+=50;}
-  document.body.textContent='JPEG:'+c.toDataURL('image/jpeg',.86)+':FIN';
+  return c.toDataURL('image/jpeg',.86);
 };
 const chrome=['google-chrome','chromium','chromium-browser'].find(n=>{try{execFileSync('which',[n],{stdio:'ignore'});return true;}catch{return false;}});if(!chrome){console.error('Google Chrome introuvable.');process.exit(1);}
-const temp=fs.mkdtempSync(path.join(os.tmpdir(),'partage-'));const partage=path.join(racine,'partage');fs.mkdirSync(partage,{recursive:true});
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'partage-'));
+/* Pilote Chrome par ses deux tuyaux de commande et attend la vraie fin de chaque dessin. */
+const nav=spawn(chrome,['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--user-data-dir='+temp,'--remote-debugging-pipe','about:blank'],{stdio:['ignore','ignore','ignore','pipe','pipe']});
+const attentes=new Map();let numero=0,recu='';nav.stdio[4].on('data',m=>{recu+=m;let i;while((i=recu.indexOf('\0'))>=0){const r=JSON.parse(recu.slice(0,i));recu=recu.slice(i+1);if(attentes.has(r.id)){const [ok,non]=attentes.get(r.id);attentes.delete(r.id);r.error?non(new Error(r.error.message)):ok(r.result);}}});
+const arret=e=>{console.error(e);console.log('::error::Vignettes : '+String(e.message||e).replace(/\s+/g,' ').slice(0,400));nav.kill();process.exit(1);};
+process.on('unhandledRejection',arret);nav.on('error',arret);nav.stdio[3].on('error',()=>{});nav.on('exit',c=>{if(!fini)arret(new Error('Chrome s’est arrêté ('+c+').'));});let fini=false;
+const delai=setTimeout(()=>arret(new Error('Délai dépassé.')),180000);
+const ordre=(method,params={},sessionId)=>new Promise((ok,non)=>{const id=++numero;attentes.set(id,[ok,non]);nav.stdio[3].write(JSON.stringify({id,method,params,...(sessionId&&{sessionId})})+'\0');});
+let session;const dessiner=async code=>{if(!session){const {targetId}=await ordre('Target.createTarget',{url:'about:blank'});session=(await ordre('Target.attachToTarget',{targetId,flatten:true})).sessionId;}
+  const r=await ordre('Runtime.evaluate',{expression:code,awaitPromise:true,returnByValue:true},session);if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description||'dessin');return r.result.value;};
+(async()=>{
+const partage=path.join(racine,'partage');fs.mkdirSync(partage,{recursive:true});
 for(const nom of fs.readdirSync(partage))if(!config.chapitres.some(c=>c.id===nom))fs.rmSync(path.join(partage,nom),{recursive:true,force:true});
 for(const c of config.chapitres){
-  const lieu=c.ville||c.region,dossier=path.join(racine,'partage',c.id),page=path.join(temp,'p.html');fs.mkdirSync(dossier,{recursive:true});
+  const lieu=c.ville||c.region,dossier=path.join(racine,'partage',c.id),index=path.join(dossier,'index.html');fs.mkdirSync(dossier,{recursive:true});
   const d={police,police2,logo:image(c.logo),teinte:c.accent||'#d5b87d',club:config.club.toLocaleUpperCase('fr'),nom:c.nom.toLocaleUpperCase('fr'),lieu,slogan:c.slogan||''};
-  const marque=empreinte(dessin+JSON.stringify([d,c.description,site,VERSION])),index=path.join(dossier,'index.html');
+  const marque=empreinte(dessin+JSON.stringify([d,c.description,site,VERSION]));
   if(fs.existsSync(index)&&fs.existsSync(path.join(dossier,'vignette.jpg'))&&fs.readFileSync(index,'utf8').includes('empreinte '+marque)){console.log(c.id,'inchangé');continue;}
-  fs.writeFileSync(page,'<!doctype html><meta charset="utf-8"><body><script>('+dessin+')('+JSON.stringify(d).replace(/</g,'\\u003c')+')</script>');
-  const dom=execFileSync(chrome,['--headless','--no-sandbox','--disable-gpu','--virtual-time-budget=8000','--dump-dom','file://'+page],{maxBuffer:3e7,stdio:['ignore','pipe','ignore']}).toString(),m=dom.match(/JPEG:data:image\/jpeg;base64,([^:]+):FIN/);
-  if(!m)throw new Error('Vignette impossible : '+c.nom);fs.writeFileSync(path.join(dossier,'vignette.jpg'),Buffer.from(m[1],'base64'));
+  const jpeg=await dessiner('('+dessin+')('+JSON.stringify(d)+')');
+  fs.writeFileSync(path.join(dossier,'vignette.jpg'),Buffer.from(jpeg.split(',')[1],'base64'));
   const u=site+'partage/'+c.id+'/',titre=h(c.nom+' · '+config.club),texte=h(c.description||c.slogan||lieu);
   fs.writeFileSync(index,`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101010">
 <!-- Page créée par generer-partage.cjs : ne pas modifier à la main. empreinte ${marque} -->
@@ -48,4 +58,5 @@ for(const c of config.chapitres){
 `);
   console.log(c.id,Math.round(fs.statSync(path.join(dossier,'vignette.jpg')).size/1024)+' Ko');
 }
-fs.rmSync(temp,{recursive:true,force:true});
+fini=true;clearTimeout(delai);nav.kill();await new Promise(r=>setTimeout(r,400));try{fs.rmSync(temp,{recursive:true,force:true});}catch{}
+})();
