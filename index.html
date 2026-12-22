@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <!-- Modifier chapitres.json pour gérer les chapitres. Voir README.md. -->
-<script src="validation.js?v=1.9.0"></script><script src="qr.js?v=1.9.0"></script>
+<script src="validation.js?v=1.10.0"></script><script src="qr.js?v=1.10.0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101010"><title>Lag Spirit MC</title>
 <!-- Vignette affichée par WhatsApp, Facebook, etc. Adresse complète obligatoire : à modifier si le site change d’adresse. -->
 <meta name="description" content="Unis contre le harcèlement scolaire. Retrouvez nos chapitres partout en France."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Lag Spirit MC"><meta property="og:title" content="Lag Spirit MC"><meta property="og:description" content="Unis contre le harcèlement scolaire. Retrouvez nos chapitres partout en France."><meta property="og:url" content="https://brorlsmc.github.io/Lag-Spirit-Contacts/"><meta property="og:image" content="https://brorlsmc.github.io/Lag-Spirit-Contacts/assets/partage.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Emblème Lag Spirit MC France"><meta name="twitter:card" content="summary_large_image">
@@ -75,6 +75,10 @@
 .apercu:after{content:"";width:8px;height:8px;margin-left:auto;border:solid var(--teinte,#d5b87d);border-width:2px 2px 0 0;transform:rotate(45deg);flex-shrink:0}
 .pin.choisi circle:not(.hit){fill:#fff;stroke:var(--gold)}
 .pin.choisi .hit{fill:#d5b87d47;stroke:#d5b87d;stroke-width:1.5}
+/* ===== Fond cuir discret, le même partout (v1.10) ===== */
+body:before{inset:-1px 0;background:radial-gradient(ellipse at 50% -5%,transparent 0,#0c0b0a73 80%),url(assets/cuir.webp) 0 0/210px}
+.social,.social.full,.chapter-card,.discover,.search,.mapbox,.qr-bouton{box-shadow:inset 0 1px #ffffff0a,0 6px 18px #0006}
+.mapbox{background:radial-gradient(ellipse at 50% 40%,#231d17,#131211 75%)}
 /* ===== QR code du chapitre (v1.9) ===== */
 .patch-stage{position:relative}
 .qr-bouton{position:absolute;top:0;right:0;z-index:2;width:46px;height:46px;padding:11px;border:1px solid #51493c;border-radius:14px;background:#1a1918;color:var(--gold);cursor:pointer}
@@ -158,7 +162,11 @@ $('share').onclick=async()=>{if(CONFIG.demonstration){demo('Partager la fiche');
 /* QR code : même adresse que la puce NFC du chapitre. */
 async function dessinerQr(){const c=selected,x=$('qr-image').getContext('2d'),grille=qrCode(location.origin+location.pathname+'#'+c.id),n=grille.length,pas=Math.floor(1000/(n+8)),marge=Math.round((1000-n*pas)/2);
 await document.fonts.load('100px Anton').catch(()=>{});x.fillStyle='#fff';x.fillRect(0,0,1000,1180);x.fillStyle='#000';grille.forEach((l,i)=>l.forEach((b,j)=>{if(b)x.fillRect(marge+j*pas,marge+i*pas,pas,pas);}));
-x.textAlign='center';let t=112;do{x.font=t+'px Anton,Impact,sans-serif';t-=4;}while(x.measureText(c.nom.toUpperCase()).width>860&&t>40);x.fillText(c.nom.toUpperCase(),500,1040);x.font='600 34px system-ui,sans-serif';x.fillStyle='#555';x.fillText([CONFIG.club,c.ville].filter(Boolean).join(' · '),500,1110);$('qr-image').setAttribute('aria-label','QR code de la fiche '+c.nom);}
+/* Emblème au centre : assez petit pour que la correction d’erreurs du code le compense. */
+const logo=new Image();logo.crossOrigin='anonymous';await new Promise(f=>{logo.onload=f;logo.onerror=()=>{if(logo.src.endsWith(CONFIG.logoFrance))f();else logo.src=CONFIG.logoFrance;};logo.src=c.logo||CONFIG.logoFrance;});
+const m=marge+n*pas/2,r=n*pas*.105,disque=(q,k)=>{x.beginPath();x.arc(m,m,q,0,7);x.fillStyle=k;x.fill();};disque(r+pas*.7,'#fff');disque(r,'#000');
+if(logo.naturalWidth){x.save();x.beginPath();x.arc(m,m,r,0,7);x.clip();const e=Math.max(2*r/logo.naturalWidth,2*r/logo.naturalHeight);x.drawImage(logo,m-logo.naturalWidth*e/2,m-logo.naturalHeight*e/2,logo.naturalWidth*e,logo.naturalHeight*e);x.restore();}
+x.fillStyle='#000';x.textAlign='center';let t=112;do{x.font=t+'px Anton,Impact,sans-serif';t-=4;}while(x.measureText(c.nom.toUpperCase()).width>860&&t>40);x.fillText(c.nom.toUpperCase(),500,1040);x.font='600 34px system-ui,sans-serif';x.fillStyle='#555';x.fillText([CONFIG.club,c.ville].filter(Boolean).join(' · '),500,1110);$('qr-image').setAttribute('aria-label','QR code de la fiche '+c.nom);}
 const imageQr=()=>new Promise((ok,non)=>$('qr-image').toBlob(b=>b?ok(b):non(new Error('image')),'image/png'));
 $('qr-ouvrir').onclick=async()=>{await dessinerQr();$('qr').showModal();};
 $('qr-fermer').onclick=()=>$('qr').close();$('qr').onclick=e=>{if(e.target===$('qr'))$('qr').close();};

@@ -1,6 +1,6 @@
-/* QR code sans dépendance : texte → grille de vrais/faux (octets, correction M, versions 1 à 10). */
+/* QR code sans dépendance : texte → grille de vrais/faux (octets, correction Q à 25 %, versions 1 à 10). */
 function qrCode(texte){
-  const T=[,[10,1,16],[16,1,28],[26,1,44],[18,2,32],[24,2,43],[16,4,27],[18,4,31],[22,2,38,2],[22,3,36,2],[26,4,43,1]];
+  const T=[,[13,1,13],[22,1,22],[18,2,17],[26,2,24],[18,2,15,2],[24,4,19],[18,2,14,4],[22,4,18,2],[20,4,16,4],[24,6,19,2]];
   const A=[,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
   const data=[...new TextEncoder().encode(texte)],place=v=>T[v][1]*T[v][2]+(T[v][3]||0)*(T[v][2]+1);
   let v=1;while(v<=10&&data.length+(v>9?3:2)>place(v))v++;if(v>10)throw new Error('Adresse trop longue pour un QR code.');
@@ -18,7 +18,7 @@ function qrCode(texte){
   for(let i=8;i<N-8;i++){pose(6,i,i%2===0);pose(i,6,i%2===0);}
   const f=A[v],z=f.length-1;f.forEach((y,a)=>f.forEach((x,b)=>{if(a===0&&b===0||a===0&&b===z||a===z&&b===0)return;for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)pose(y+i,x+j,Math.max(Math.abs(i),Math.abs(j))!==1);}));
   const bch=(n,p,l)=>{let r=n<<l;for(let i=31-Math.clz32(r);i>=l;i=31-Math.clz32(r))r^=p<<i-l;return n<<l|r;};
-  const format=m=>{const q=bch(m,1335,10)^21522;for(let i=0;i<15;i++){const b=q>>i&1;pose(i<6?i:i<8?i+1:N-15+i,8,b);pose(8,i<8?N-1-i:i<9?7:14-i,b);}pose(N-8,8,1);};
+  const format=m=>{const q=bch(24|m,1335,10)^21522;for(let i=0;i<15;i++){const b=q>>i&1;pose(i<6?i:i<8?i+1:N-15+i,8,b);pose(8,i<8?N-1-i:i<9?7:14-i,b);}pose(N-8,8,1);};
   format(0);if(v>6){const q=bch(v,7973,12);for(let i=0;i<18;i++){const a=Math.floor(i/3),b=N-11+i%3;pose(a,b,q>>i&1);pose(b,a,q>>i&1);}}
   let n=0;for(let x=N-1,haut=true;x>0;x-=2,haut=!haut){if(x===6)x--;for(let i=0;i<N;i++){const y=haut?N-1-i:i;for(const c of [x,x-1])if(!F[y][c]){M[y][c]=(flux[n>>3]||0)>>7-n%8&1;n++;}}}
   /* Meilleur masque selon les pénalités de la norme. */
