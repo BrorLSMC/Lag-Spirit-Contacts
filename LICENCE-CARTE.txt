@@ -1,0 +1,5 @@
+Fond cartographique : france-geojson de Grégoire David.
+https://github.com/gregoiredavid/france-geojson
+Données : IGN / Admin Express COG, édition 2018 ; noms et codes INSEE 2018.
+Simplification du fond historique des régions par le projet france-geojson, puis projection SVG pour cette maquette.
+Licence ouverte, selon le README du projet : https://www.etalab.gouv.fr/licence-ouverte-open-licence/

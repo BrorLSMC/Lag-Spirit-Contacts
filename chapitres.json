@@ -1,0 +1,176 @@
+{
+  "demonstration": true,
+  "chapitreParDefaut": "ljonskar",
+  "club": "LAG SPIRIT MC",
+  "logoFrance": "assets/logo-france.png",
+  "chapitres": [
+    {
+      "id": "original",
+      "nom": "Original",
+      "region": "Île-de-France",
+      "logo": "assets/logo-original.svg",
+      "longitude": 2.35,
+      "latitude": 48.85,
+      "liens": {
+        "site": "https://example.com/original/site",
+        "linktree": "https://example.com/original/linktree",
+        "boutique": "https://example.com/original/boutique",
+        "facebook": "https://example.com/original/facebook",
+        "instagram": "https://example.com/original/instagram",
+        "tiktok": "https://example.com/original/tiktok",
+        "youtube": "https://example.com/original/youtube",
+        "email": "original@example.com"
+      },
+      "accent": "#cfb575",
+      "slogan": "Unis sur la route. Présents pour les autres.",
+      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+    },
+    {
+      "id": "ho-norr",
+      "nom": "Hø-Nørr",
+      "region": "Nord",
+      "logo": "assets/logo-ho-norr.svg",
+      "longitude": 3.06,
+      "latitude": 50.63,
+      "liens": {
+        "site": "https://example.com/ho-norr/site",
+        "linktree": "https://example.com/ho-norr/linktree",
+        "boutique": "https://example.com/ho-norr/boutique",
+        "facebook": "https://example.com/ho-norr/facebook",
+        "instagram": "https://example.com/ho-norr/instagram",
+        "tiktok": "https://example.com/ho-norr/tiktok",
+        "youtube": "https://example.com/ho-norr/youtube",
+        "email": "ho-norr@example.com"
+      },
+      "accent": "#93ab98",
+      "slogan": "Unis sur la route. Présents pour les autres.",
+      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+    },
+    {
+      "id": "ariovistos",
+      "nom": "Ariovistos",
+      "region": "Alsace",
+      "logo": "assets/logo-ariovistos.svg",
+      "longitude": 7.55,
+      "latitude": 48.25,
+      "liens": {
+        "site": "https://example.com/ariovistos/site",
+        "linktree": "https://example.com/ariovistos/linktree",
+        "boutique": "https://example.com/ariovistos/boutique",
+        "facebook": "https://example.com/ariovistos/facebook",
+        "instagram": "https://example.com/ariovistos/instagram",
+        "tiktok": "https://example.com/ariovistos/tiktok",
+        "youtube": "https://example.com/ariovistos/youtube",
+        "email": "ariovistos@example.com"
+      },
+      "accent": "#b4c8d6",
+      "slogan": "Unis sur la route. Présents pour les autres.",
+      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+    },
+    {
+      "id": "city-of-popes",
+      "nom": "City of Popes",
+      "region": "Vaucluse",
+      "logo": "assets/logo-city-of-popes.svg",
+      "longitude": 4.81,
+      "latitude": 43.95,
+      "liens": {
+        "site": "https://example.com/city-of-popes/site",
+        "linktree": "https://example.com/city-of-popes/linktree",
+        "boutique": "https://example.com/city-of-popes/boutique",
+        "facebook": "https://example.com/city-of-popes/facebook",
+        "instagram": "https://example.com/city-of-popes/instagram",
+        "tiktok": "https://example.com/city-of-popes/tiktok",
+        "youtube": "https://example.com/city-of-popes/youtube",
+        "email": "city-of-popes@example.com"
+      },
+      "accent": "#eab779",
+      "slogan": "Unis sur la route. Présents pour les autres.",
+      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+    },
+    {
+      "id": "ljonskar",
+      "nom": "Ljønskar",
+      "region": "Franche-Comté",
+      "logo": "assets/logo-ljonskar.svg",
+      "longitude": 6.86,
+      "latitude": 47.64,
+      "liens": {
+        "site": "https://example.com/ljonskar/site",
+        "linktree": "https://example.com/ljonskar/linktree",
+        "boutique": "https://example.com/ljonskar/boutique",
+        "facebook": "https://example.com/ljonskar/facebook",
+        "instagram": "https://example.com/ljonskar/instagram",
+        "tiktok": "https://example.com/ljonskar/tiktok",
+        "youtube": "https://example.com/ljonskar/youtube",
+        "email": "ljonskar@example.com"
+      },
+      "accent": "#d5b87d",
+      "slogan": "Unis sur la route. Présents pour les autres.",
+      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+    },
+    {
+      "id": "solvkysten",
+      "nom": "Sølvkysten",
+      "region": "Gironde",
+      "logo": "assets/logo-solvkysten.svg",
+      "longitude": -0.58,
+      "latitude": 44.84,
+      "liens": {
+        "site": "https://example.com/solvkysten/site",
+        "linktree": "https://example.com/solvkysten/linktree",
+        "boutique": "https://example.com/solvkysten/boutique",
+        "facebook": "https://example.com/solvkysten/facebook",
+        "instagram": "https://example.com/solvkysten/instagram",
+        "tiktok": "https://example.com/solvkysten/tiktok",
+        "youtube": "https://example.com/solvkysten/youtube",
+        "email": "solvkysten@example.com"
+      },
+      "accent": "#94c4c0",
+      "slogan": "Unis sur la route. Présents pour les autres.",
+      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+    },
+    {
+      "id": "noormannen",
+      "nom": "Noormannen",
+      "region": "Normandie",
+      "logo": "assets/logo-noormannen.svg",
+      "longitude": 0.5,
+      "latitude": 49.6,
+      "liens": {
+        "site": "https://example.com/noormannen/site",
+        "linktree": "https://example.com/noormannen/linktree",
+        "boutique": "https://example.com/noormannen/boutique",
+        "facebook": "https://example.com/noormannen/facebook",
+        "instagram": "https://example.com/noormannen/instagram",
+        "tiktok": "https://example.com/noormannen/tiktok",
+        "youtube": "https://example.com/noormannen/youtube",
+        "email": "noormannen@example.com"
+      },
+      "accent": "#a4accf",
+      "slogan": "Unis sur la route. Présents pour les autres.",
+      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+    },
+    {
+      "id": "svadilfari",
+      "nom": "Svadilfari",
+      "region": "Oise",
+      "logo": "assets/logo-svadilfari.svg",
+      "longitude": 2.2,
+      "latitude": 49.45,
+      "liens": {
+        "site": "https://example.com/svadilfari/site",
+        "linktree": "https://example.com/svadilfari/linktree",
+        "boutique": "https://example.com/svadilfari/boutique",
+        "facebook": "https://example.com/svadilfari/facebook",
+        "instagram": "https://example.com/svadilfari/instagram",
+        "tiktok": "https://example.com/svadilfari/tiktok",
+        "youtube": "https://example.com/svadilfari/youtube",
+        "email": "svadilfari@example.com"
+      },
+      "accent": "#d4a9ab",
+      "slogan": "Unis sur la route. Présents pour les autres.",
+      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+    }
+  ]
+}

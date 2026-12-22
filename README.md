@@ -1,1 +1,115 @@
-# Lag-Spirit-Contacts
+# Lag Spirit MC — GitHub Pages
+
+Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
+
+Version 1.0.1
+
+## Publier depuis un téléphone (première fois)
+
+1. Décompresser le ZIP avec l'application Fichiers du téléphone.
+2. Dans le navigateur, se connecter à GitHub avec le compte BrorLSMC (dépôt `Lag-Spirit-Contacts`).
+3. Ouvrir `https://github.com/BrorLSMC/Lag-Spirit-Contacts/upload/main`.
+   Toucher « choose your files », sélectionner **tous les fichiers** du dossier `lag-spirit` (pas le dossier `assets`), puis « Commit changes ».
+4. Ouvrir `https://github.com/BrorLSMC/Lag-Spirit-Contacts/upload/main/assets`.
+   Envoyer **toutes les images** du dossier `assets`, puis « Commit changes ».
+5. Ouvrir `https://github.com/BrorLSMC/Lag-Spirit-Contacts/settings/pages`.
+   Source : « Deploy from a branch ». Branche : `main`, dossier : `/ (root)`, puis « Save ».
+6. Attendre quelques minutes, puis ouvrir `https://brorlsmc.github.io/Lag-Spirit-Contacts/`.
+
+Si une page GitHub s'affiche mal, activer « Version pour ordinateur » dans le menu du navigateur.
+
+**Si un dépôt existe déjà**, ne pas remplacer son `index.html` sans vérifier à quoi il sert. Si des puces NFC sont déjà programmées, garder exactement la même adresse de site. Les chemins sont relatifs : le site fonctionne à la racine d'un dépôt comme dans un sous-dossier.
+
+## Modifier ou ajouter un chapitre
+
+1. Ouvrir `https://brorlsmc.github.io/Lag-Spirit-Contacts/gestion.html` et la recharger pour partir de la dernière version.
+2. Choisir un chapitre, ou « Ajouter un chapitre ». Remplir, puis « Appliquer la fiche ».
+3. « Télécharger chapitres.json ». **À ce stade, le site n'est pas encore modifié.**
+4. « Envoyer chapitres.json sur GitHub », choisir le fichier, puis « Commit changes ».
+5. Attendre quelques minutes et recharger le site.
+
+Le fichier doit s'appeler exactement `chapitres.json`. Si le téléphone l'a nommé `chapitres (1).json`, le renommer avant l'envoi.
+
+Le formulaire est public, mais il n'a aucun accès au compte GitHub : seules les personnes autorisées sur le dépôt peuvent publier. Ne jamais y saisir de mot de passe, de clé ou de donnée privée. Si plusieurs personnes modifient les données, se coordonner : envoyer un ancien fichier écrase les changements récents.
+
+Il est aussi possible de modifier `chapitres.json` directement sur GitHub (crayon). Respecter les guillemets et les virgules : un fichier mal formé empêche tout le site de s'afficher.
+
+## Champs du fichier
+
+| Champ | Utilisation |
+| --- | --- |
+| `demonstration` | `true` : les liens ouvrent une présentation ; `false` : les liens fonctionnent réellement. |
+| `chapitreParDefaut` | Identifiant du chapitre affiché à l'ouverture sans `#`. |
+| `club` | Nom du club dans la configuration. |
+| `logoFrance` | Logo de repli, par exemple `assets/logo-france.png`. |
+| `chapitres` | Liste des chapitres. L'ordre est celui de la liste à l'écran. |
+| `id` | Identifiant permanent, minuscules sans accent ni espace, par exemple `ljonskar`. Ne jamais modifier après diffusion des liens NFC. |
+| `nom`, `region` | Nom affiché et territoire. |
+| `logo` | Chemin relatif de l'image ou URL HTTPS. Vide : logo France. |
+| `latitude`, `longitude` | Point indicatif sur la carte de France métropolitaine. Utiliser le centre d'une ville ou d'une région, sans adresse de local. Nombres avec un point décimal. |
+| `accent` | Couleur au format `#d5b87d`. |
+| `slogan`, `description` | Textes de la fiche. |
+| `liens` | Site, boutique, réseaux, Linktree et e-mail. Chaîne vide `""` : bouton masqué. |
+
+## Ajouter un chapitre directement dans le JSON
+
+Copier un objet existant dans la liste `chapitres`, séparer les objets par une virgule, puis remplacer ses valeurs. Exemple d'objet (à insérer dans la liste, pas à la place du fichier entier) :
+
+```json
+{
+  "id": "nouveau-chapitre",
+  "nom": "Nouveau chapitre",
+  "region": "Territoire",
+  "logo": "",
+  "longitude": 6.86,
+  "latitude": 47.64,
+  "liens": {
+    "site": "",
+    "boutique": "",
+    "facebook": "",
+    "instagram": "",
+    "tiktok": "",
+    "youtube": "",
+    "linktree": "",
+    "email": ""
+  },
+  "accent": "#d5b87d",
+  "slogan": "Fort ensemble",
+  "description": "Présentation du chapitre."
+}
+```
+
+La nouvelle fiche, son point et son entrée dans la liste apparaissent automatiquement. Si des noms sont proches sur la carte, contrôler leur lisibilité. La projection de cette carte couvre la France métropolitaine, Corse comprise.
+
+## Logos
+
+Envoyer le logo dans `assets/` via GitHub. Préférer un nom simple sans accent ni espace, par exemple `logo-nouveau-chapitre.png`. Renseigner exactement `assets/logo-nouveau-chapitre.png`. Respecter majuscules et minuscules. Un PNG transparent convient ; les logos de démonstration fournis ne sont pas tous des emblèmes officiels.
+
+## Quitter le mode démonstration
+
+1. Dans `gestion.html`, saisir les vrais liens de chaque chapitre.
+2. Toucher « Préparer la version réelle » : les liens fictifs restants sont vidés (boutons masqués), les emblèmes marqués « DÉMONSTRATION » sont remplacés par le logo du club et le mode démonstration est désactivé.
+3. Télécharger puis envoyer `chapitres.json` sur GitHub.
+
+## NFC et liens directs
+
+Lien d'une fiche : `https://brorlsmc.github.io/Lag-Spirit-Contacts/#ljonskar`.
+Carte : `https://brorlsmc.github.io/Lag-Spirit-Contacts/#carte`.
+
+Utiliser l'adresse réelle du site déjà diffusée. Les puces restent valables si l'adresse du site, le chemin du fichier et l'identifiant restent les mêmes. Changer seulement le nom affiché, les liens ou le logo ne change pas l'adresse de la fiche. Un identifiant supprimé ou inconnu renvoie au chapitre par défaut.
+
+## Vérification locale facultative
+
+L'ouverture de index.html par double-clic ne charge pas le JSON dans les navigateurs habituels. Depuis le dossier, lancer `python3 -m http.server 8158` puis ouvrir `http://localhost:8158/`. Sinon tester directement sur GitHub Pages.
+
+Si Node.js est installé, `node verifier.cjs` contrôle le fichier et les chemins des logos locaux. Après toute modification, vérifier aussi la fiche, la carte et les liens sur téléphone.
+
+## Fichiers
+
+- `index.html` : présentation du site.
+- `chapitres.json` : données à modifier.
+- `assets/` : images.
+- `gestion.html`, `gestion.js` : formulaire facultatif de préparation des données.
+- `validation.js` : contrôles partagés.
+- `verifier.cjs` : vérification locale facultative.
+- `LICENCE-CARTE.txt` : attribution de la carte, à conserver.
