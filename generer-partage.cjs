@@ -31,7 +31,7 @@ const chrome=['google-chrome','chromium','chromium-browser'].find(n=>{try{execFi
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'partage-'));const partage=path.join(racine,'partage');fs.mkdirSync(partage,{recursive:true});
 for(const nom of fs.readdirSync(partage))if(!config.chapitres.some(c=>c.id===nom))fs.rmSync(path.join(partage,nom),{recursive:true,force:true});
 for(const c of config.chapitres){
-  const lieu=(c.ville?c.ville+' · ':'')+c.region,dossier=path.join(racine,'partage',c.id),page=path.join(temp,'p.html');fs.mkdirSync(dossier,{recursive:true});
+  const lieu=c.ville||c.region,dossier=path.join(racine,'partage',c.id),page=path.join(temp,'p.html');fs.mkdirSync(dossier,{recursive:true});
   const d={police,police2,logo:image(c.logo),teinte:c.accent||'#d5b87d',club:config.club.toLocaleUpperCase('fr'),nom:c.nom.toLocaleUpperCase('fr'),lieu,slogan:c.slogan||''};
   const marque=empreinte(dessin+JSON.stringify([d,c.description,site,VERSION])),index=path.join(dossier,'index.html');
   if(fs.existsSync(index)&&fs.existsSync(path.join(dossier,'vignette.jpg'))&&fs.readFileSync(index,'utf8').includes('empreinte '+marque)){console.log(c.id,'inchangé');continue;}
