@@ -24,7 +24,7 @@
       },
       "accent": "#cfb575",
       "slogan": "Là où tout a commencé.",
-      "description": "Le chapitre fondateur, en Île-de-France. Devant le portail des écoles, contre le harcèlement."
+      "description": "La lutte contre le harcèlement scolaire, en Île-de-France. Le chapitre fondateur du club."
     },
     {
       "id": "ho-norr",
@@ -46,7 +46,7 @@
       },
       "accent": "#93ab98",
       "slogan": "Le Nord ne détourne pas le regard.",
-      "description": "Présents dans tout le Nord. Face au harcèlement, on accompagne l’enfant jusqu’à l’école."
+      "description": "La lutte contre le harcèlement scolaire, à Cambrai et dans tout le Nord. On accompagne l’enfant jusqu’à l’école."
     },
     {
       "id": "ariovistos",
@@ -68,7 +68,7 @@
       },
       "accent": "#b4c8d6",
       "slogan": "Présents. Et on revient.",
-      "description": "En Alsace, devant l’école autant de fois qu’il le faut, jusqu’à ce que le harcèlement cesse."
+      "description": "La lutte contre le harcèlement scolaire, à Strasbourg et alentour. Devant l’école, autant de fois qu’il le faut."
     },
     {
       "id": "city-of-popes",
@@ -90,7 +90,7 @@
       },
       "accent": "#eab779",
       "slogan": "D’Avignon aux villages, unis.",
-      "description": "Une présence dans tout le Vaucluse, pour qu’aucun enfant harcelé ne reste seul."
+      "description": "La lutte contre le harcèlement scolaire, à Avignon et dans tout le Vaucluse. Aucun enfant ne doit rester seul."
     },
     {
       "id": "ljonskar",
@@ -112,7 +112,7 @@
       },
       "accent": "#d5b87d",
       "slogan": "Quand l’école ne suffit plus.",
-      "description": "Huitième chapitre du club, à Belfort et alentour. On escorte ceux qu’on harcèle."
+      "description": "La lutte contre le harcèlement scolaire, dans le Territoire de Belfort et alentour. On escorte ceux qu’on harcèle."
     },
     {
       "id": "solvkysten",
@@ -134,7 +134,7 @@
       },
       "accent": "#94c4c0",
       "slogan": "De Bordeaux au dernier village.",
-      "description": "Toute la Gironde, sans compter les kilomètres, pour escorter un enfant jusqu’à son école."
+      "description": "La lutte contre le harcèlement scolaire, à Bordeaux et dans toute la Gironde. On escorte l’enfant jusqu’à son école."
     },
     {
       "id": "noormannen",
@@ -156,7 +156,7 @@
       },
       "accent": "#a4accf",
       "slogan": "Rendre visible ce qu’on tait.",
-      "description": "En Normandie, une fraternité engagée contre le harcèlement et le décrochage scolaire."
+      "description": "La lutte contre le harcèlement scolaire, à Caen et dans toute la Normandie. Une présence visible, aux côtés des familles."
     },
     {
       "id": "svadilfari",
@@ -178,7 +178,7 @@
       },
       "accent": "#d4a9ab",
       "slogan": "Quand les portes se ferment, on arrive.",
-      "description": "Beauvais, Creil, Compiègne : aux côtés des familles de l’Oise qui ont déjà tout essayé."
+      "description": "La lutte contre le harcèlement scolaire, à Beauvais et dans toute l’Oise. Aux côtés des familles qui ont déjà tout essayé."
     },
     {
       "id": "seglarland",
@@ -200,7 +200,7 @@
       },
       "accent": "#d5b87d",
       "slogan": "Unis sur la route. Présents pour les autres.",
-      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+      "description": "La lutte contre le harcèlement scolaire, à La Rochelle et en Charente-Maritime. Aux côtés des enfants et des familles."
     }
   ]
 }
