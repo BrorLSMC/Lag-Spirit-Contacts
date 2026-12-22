@@ -2,7 +2,7 @@
 
 Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
 
-Version 1.6.0
+Version 1.7.0
 
 ## Publier depuis un téléphone (première fois)
 
@@ -26,9 +26,11 @@ Si une page GitHub s'affiche mal, activer « Version pour ordinateur » dans le 
 2. Choisir un chapitre, ou « Ajouter un chapitre ». Remplir, puis « Appliquer la fiche ».
 3. « Télécharger chapitres.json ». **À ce stade, le site n'est pas encore modifié.**
 4. « Envoyer chapitres.json sur GitHub », choisir le fichier, puis « Commit changes ».
-5. Attendre quelques minutes et recharger le site.
+5. Attendre 3 à 5 minutes et recharger le site. La fiche, la carte, la liste et la vignette de partage sont à jour.
 
-Le fichier doit s'appeler exactement `chapitres.json`. Si le téléphone l'a nommé `chapitres (1).json`, le renommer avant l'envoi.
+Si le téléphone a nommé le fichier `chapitres (1).json`, il peut être envoyé tel quel : GitHub le range à la place de `chapitres.json`.
+
+**Annuler une erreur :** sur GitHub, ouvrir `chapitres.json`, puis « History », ouvrir la version précédente, copier son contenu et le remettre avec le crayon.
 
 Le formulaire est public, mais il n'a aucun accès au compte GitHub : seules les personnes autorisées sur le dépôt peuvent publier. Ne jamais y saisir de mot de passe, de clé ou de donnée privée. Si plusieurs personnes modifient les données, se coordonner : envoyer un ancien fichier écrase les changements récents.
 
@@ -97,7 +99,7 @@ Envoyer le logo dans `assets/` via GitHub. Préférer un nom simple sans accent 
 
 Le bouton « Partager la fiche » envoie l'adresse `partage/identifiant/`. WhatsApp et Facebook y lisent la vignette du chapitre (emblème, nom, ville, slogan), puis la personne arrive sur la fiche. L'adresse seule du site affiche la vignette du club, `assets/partage.jpg`.
 
-Ces pages sont créées par `node generer-partage.cjs`, à relancer après un ajout ou un changement de nom, ville, slogan, texte ou logo. Tant que ce n'est pas fait, un nouveau chapitre fonctionne normalement et son bouton Partager envoie l'adresse directe de la fiche. Les adresses des puces NFC ne changent pas. Si le site change d'adresse, corriger les lignes `og:` de `index.html`, puis relancer la commande.
+Ces pages se refont toutes seules : après chaque envoi de `chapitres.json` ou d'un logo, GitHub lance `.github/workflows/vignettes.yml`, qui recrée les vignettes changées et republie le site. En cas d'échec, GitHub envoie un e-mail ; le détail est dans l'onglet « Actions ». Le bouton Partager envoie l'adresse directe de la fiche tant que la vignette n'existe pas. Les adresses des puces NFC ne changent pas. Si le site change d'adresse, corriger les lignes `og:` de `index.html`, puis relancer « Vignettes de partage » dans « Actions ».
 
 ## NFC et liens directs
 

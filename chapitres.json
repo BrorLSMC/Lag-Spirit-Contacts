@@ -25,7 +25,7 @@
       },
       "accent": "#cfb575",
       "slogan": "Là où tout a commencé.",
-      "description": "La lutte contre le harcèlement scolaire, en Île-de-France. Le chapitre fondateur du club."
+      "description": "La lutte contre le harcèlement scolaire, en Île-de-France. Depuis le premier jour, on redonne le sourire aux enfants."
     },
     {
       "id": "ho-norr",
@@ -47,8 +47,8 @@
         "telephone": ""
       },
       "accent": "#93ab98",
-      "slogan": "Le Nord ne détourne pas le regard.",
-      "description": "La lutte contre le harcèlement scolaire, à Cambrai et dans tout le Nord. On accompagne l’enfant jusqu’à l’école."
+      "slogan": "Le cœur du Nord.",
+      "description": "La lutte contre le harcèlement scolaire, à Cambrai et dans tout le Nord. On avance à côté de l’enfant, pour qu’il reprenne confiance."
     },
     {
       "id": "ariovistos",
@@ -70,8 +70,8 @@
         "telephone": ""
       },
       "accent": "#b4c8d6",
-      "slogan": "Présents. Et on revient.",
-      "description": "La lutte contre le harcèlement scolaire, à Strasbourg et alentour. Devant l’école, autant de fois qu’il le faut."
+      "slogan": "Retrouver le sourire.",
+      "description": "La lutte contre le harcèlement scolaire, à Strasbourg et alentour. On accompagne les enfants et on les aide à croire en eux."
     },
     {
       "id": "city-of-popes",
@@ -116,8 +116,8 @@
         "telephone": ""
       },
       "accent": "#d5b87d",
-      "slogan": "Quand l’école ne suffit plus.",
-      "description": "La lutte contre le harcèlement scolaire, dans le Territoire de Belfort et alentour. On escorte ceux qu’on harcèle."
+      "slogan": "Une famille à tes côtés.",
+      "description": "La lutte contre le harcèlement scolaire, dans le Territoire de Belfort et alentour. Ensemble, on redonne confiance et sourire aux enfants."
     },
     {
       "id": "solvkysten",
@@ -140,7 +140,7 @@
       },
       "accent": "#94c4c0",
       "slogan": "De Bordeaux au dernier village.",
-      "description": "La lutte contre le harcèlement scolaire, à Bordeaux et dans toute la Gironde. On escorte l’enfant jusqu’à son école."
+      "description": "La lutte contre le harcèlement scolaire, à Bordeaux et dans toute la Gironde. Chaque enfant mérite d’aller à l’école le cœur léger."
     },
     {
       "id": "noormannen",
@@ -162,8 +162,8 @@
         "telephone": ""
       },
       "accent": "#a4accf",
-      "slogan": "Rendre visible ce qu’on tait.",
-      "description": "La lutte contre le harcèlement scolaire, à Caen et dans toute la Normandie. Une présence visible, aux côtés des familles."
+      "slogan": "Grandir en confiance.",
+      "description": "La lutte contre le harcèlement scolaire, à Caen et dans toute la Normandie. On écoute, on soutient, on aide chaque enfant à relever la tête."
     },
     {
       "id": "svadilfari",
@@ -185,8 +185,8 @@
         "telephone": ""
       },
       "accent": "#d4a9ab",
-      "slogan": "Quand les portes se ferment, on arrive.",
-      "description": "La lutte contre le harcèlement scolaire, à Beauvais et dans toute l’Oise. Aux côtés des familles qui ont déjà tout essayé."
+      "slogan": "Avancer ensemble.",
+      "description": "La lutte contre le harcèlement scolaire, à Beauvais et dans toute l’Oise. Une main tendue aux enfants et à leurs familles."
     },
     {
       "id": "seglarland",
@@ -208,8 +208,8 @@
         "telephone": ""
       },
       "accent": "#d5b87d",
-      "slogan": "Unis sur la route. Présents pour les autres.",
-      "description": "La lutte contre le harcèlement scolaire, à La Rochelle et en Charente-Maritime. Aux côtés des enfants et des familles."
+      "slogan": "Un nouveau cap, ensemble.",
+      "description": "La lutte contre le harcèlement scolaire, à La Rochelle et en Charente-Maritime. On aide les enfants à retrouver confiance et joie d’apprendre."
     }
   ]
 }

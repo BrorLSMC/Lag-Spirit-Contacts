@@ -1,0 +1,39 @@
+# Après chaque envoi de chapitres.json ou d'un logo : refait les vignettes de partage, puis republie le site.
+# Aucun mot de passe ni clé : GitHub donne au programme un accès temporaire, limité à ce dépôt.
+name: Vignettes de partage
+on:
+  push:
+    branches: [main]
+    paths: ['chapitres*.json', 'assets/**', 'generer-partage.cjs', '.github/workflows/vignettes.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: vignettes
+  cancel-in-progress: false
+jobs:
+  vignettes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Ranger le fichier envoyé
+        run: node ranger-envoi.cjs
+      - name: Refaire les vignettes
+        run: node generer-partage.cjs
+      - name: Enregistrer et republier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Rien à changer."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Vignettes de partage mises à jour"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

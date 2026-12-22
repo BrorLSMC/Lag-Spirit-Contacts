@@ -1,3 +1,6 @@
+Polices Anton et Inter, sous licence SIL Open Font License 1.1.
+Inter : Copyright The Inter Project Authors (https://github.com/rsms/inter)
+
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
