@@ -7,7 +7,7 @@
     {
       "id": "original",
       "nom": "Original",
-      "ville": "Ormesson-sur-Marne",
+      "ville": "Ormesson-sur-Marne (94)",
       "region": "Île-de-France",
       "logo": "assets/embleme-original.png",
       "longitude": 2.538,
@@ -25,12 +25,12 @@
       },
       "accent": "#cfb575",
       "slogan": "Là où tout a commencé.",
-      "description": "La lutte contre le harcèlement scolaire, en Île-de-France. Depuis le premier jour, on redonne le sourire aux enfants."
+      "description": "Engagés contre le harcèlement scolaire. Depuis le premier jour, on redonne le sourire aux enfants."
     },
     {
       "id": "ho-norr",
       "nom": "Hø-Nørr",
-      "ville": "Cambrai",
+      "ville": "Cambrai (59)",
       "region": "Nord",
       "logo": "assets/embleme-ho-norr.png",
       "longitude": 3.235,
@@ -47,13 +47,13 @@
         "telephone": ""
       },
       "accent": "#93ab98",
-      "slogan": "Le cœur du Nord.",
-      "description": "La lutte contre le harcèlement scolaire, à Cambrai et dans tout le Nord. On avance à côté de l’enfant, pour qu’il reprenne confiance."
+      "slogan": "À côté de toi.",
+      "description": "Face au harcèlement scolaire, on avance à côté de l’enfant, pour qu’il reprenne confiance."
     },
     {
       "id": "ariovistos",
       "nom": "Ariovistos",
-      "ville": "Strasbourg",
+      "ville": "Strasbourg (67)",
       "region": "Alsace",
       "logo": "assets/embleme-ariovistos.png",
       "longitude": 7.752,
@@ -71,12 +71,12 @@
       },
       "accent": "#b4c8d6",
       "slogan": "Retrouver le sourire.",
-      "description": "La lutte contre le harcèlement scolaire, à Strasbourg et alentour. On accompagne les enfants et on les aide à croire en eux."
+      "description": "Face au harcèlement scolaire, on accompagne les enfants et on les aide à croire en eux."
     },
     {
       "id": "city-of-popes",
       "nom": "City of Popes",
-      "ville": "Avignon",
+      "ville": "Avignon (84)",
       "region": "Vaucluse",
       "logo": "assets/embleme-city-of-popes.png",
       "longitude": 4.806,
@@ -94,12 +94,12 @@
       },
       "accent": "#eab779",
       "slogan": "D’Avignon aux villages, unis.",
-      "description": "La lutte contre le harcèlement scolaire, à Avignon et dans tout le Vaucluse. Aucun enfant ne doit rester seul."
+      "description": "La lutte contre le harcèlement scolaire nous rassemble. Aucun enfant ne doit rester seul."
     },
     {
       "id": "ljonskar",
       "nom": "Ljønskar",
-      "ville": "Belfort",
+      "ville": "Belfort (90)",
       "region": "Franche-Comté",
       "logo": "assets/embleme-ljonskar.png",
       "longitude": 6.863,
@@ -117,12 +117,12 @@
       },
       "accent": "#d5b87d",
       "slogan": "Une famille à tes côtés.",
-      "description": "La lutte contre le harcèlement scolaire, dans le Territoire de Belfort et alentour. Ensemble, on redonne confiance et sourire aux enfants."
+      "description": "Ensemble contre le harcèlement scolaire, on redonne confiance et sourire aux enfants."
     },
     {
       "id": "solvkysten",
       "nom": "Sølvkysten",
-      "ville": "Bordeaux",
+      "ville": "Bordeaux (33)",
       "region": "Gironde",
       "logo": "assets/embleme-solvkysten.png",
       "longitude": -0.58,
@@ -139,13 +139,13 @@
         "telephone": ""
       },
       "accent": "#94c4c0",
-      "slogan": "De Bordeaux au dernier village.",
-      "description": "La lutte contre le harcèlement scolaire, à Bordeaux et dans toute la Gironde. Chaque enfant mérite d’aller à l’école le cœur léger."
+      "slogan": "Le cœur léger.",
+      "description": "Unis contre le harcèlement scolaire. Chaque enfant mérite d’aller à l’école avec le sourire."
     },
     {
       "id": "noormannen",
       "nom": "Noormannen",
-      "ville": "Caen",
+      "ville": "Caen (14)",
       "region": "Normandie",
       "logo": "assets/embleme-noormannen.png",
       "longitude": -0.37,
@@ -163,12 +163,12 @@
       },
       "accent": "#a4accf",
       "slogan": "Grandir en confiance.",
-      "description": "La lutte contre le harcèlement scolaire, à Caen et dans toute la Normandie. On écoute, on soutient, on aide chaque enfant à relever la tête."
+      "description": "Contre le harcèlement scolaire, on écoute, on soutient, on aide chaque enfant à relever la tête."
     },
     {
       "id": "svadilfari",
       "nom": "Svadilfari",
-      "ville": "Beauvais",
+      "ville": "Beauvais (60)",
       "region": "Oise",
       "logo": "assets/embleme-svadilfari.png",
       "longitude": 2.081,
@@ -186,12 +186,12 @@
       },
       "accent": "#d4a9ab",
       "slogan": "Avancer ensemble.",
-      "description": "La lutte contre le harcèlement scolaire, à Beauvais et dans toute l’Oise. Une main tendue aux enfants et à leurs familles."
+      "description": "Contre le harcèlement scolaire, une main tendue aux enfants et à leurs familles."
     },
     {
       "id": "seglarland",
       "nom": "Seglarland",
-      "ville": "La Rochelle",
+      "ville": "La Rochelle (17)",
       "region": "Charente-Maritime",
       "logo": "",
       "longitude": -1.15,
@@ -209,7 +209,7 @@
       },
       "accent": "#d5b87d",
       "slogan": "Un nouveau cap, ensemble.",
-      "description": "La lutte contre le harcèlement scolaire, à La Rochelle et en Charente-Maritime. On aide les enfants à retrouver confiance et joie d’apprendre."
+      "description": "Mobilisés contre le harcèlement scolaire, on aide les enfants à retrouver la joie d’apprendre."
     }
   ]
 }
