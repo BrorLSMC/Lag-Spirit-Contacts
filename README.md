@@ -2,7 +2,7 @@
 
 Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
 
-Version 1.2.0
+Version 1.2.1
 
 ## Publier depuis un téléphone (première fois)
 
@@ -39,6 +39,7 @@ Il est aussi possible de modifier `chapitres.json` directement sur GitHub (crayo
 | Champ | Utilisation |
 | --- | --- |
 | `demonstration` | `true` : les liens ouvrent une présentation ; `false` : les liens fonctionnent réellement. |
+| `chapitreParDefaut` | N'est plus utilisé : l'adresse seule ouvre la carte. Conservé pour les navigateurs qui ont encore l'ancienne version en mémoire. |
 | `club` | Nom du club dans la configuration. |
 | `logoFrance` | Logo de repli, par exemple `assets/logo-france.png`. |
 | `chapitres` | Liste des chapitres. L'ordre est celui de la liste à l'écran. |

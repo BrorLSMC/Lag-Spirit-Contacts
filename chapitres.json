@@ -1,5 +1,6 @@
 {
   "demonstration": false,
+  "chapitreParDefaut": "ljonskar",
   "club": "LAG SPIRIT MC",
   "logoFrance": "assets/logo-france.png",
   "chapitres": [
