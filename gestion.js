@@ -1,12 +1,12 @@
 'use strict';
 const el=id=>document.getElementById(id);
-const linkNames={site:'Site web',boutique:'Boutique',facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',linktree:'Linktree',email:'E-mail'};
+const linkNames={site:'Site web',boutique:'Boutique',facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',linktree:'Linktree',email:'E-mail',telephone:'Téléphone (facultatif)'};
 const fields=['id','nom','region','logo','latitude','longitude','accent','slogan','description'];
 let config=null, current=-1, dirty=false, formDirty=false, settingsDirty=false, idTouched=false;
 const status=text=>el('status').textContent=text;
 for(const [key,label] of Object.entries(linkNames)){
  const div=document.createElement('div'),lab=document.createElement('label'),input=document.createElement('input');
- lab.htmlFor='link-'+key;lab.textContent=label;input.id=lab.htmlFor;input.type=key==='email'?'email':'url';input.placeholder=key==='email'?'':'https://…';div.append(lab,input);el('links').append(div);
+ lab.htmlFor='link-'+key;lab.textContent=label;input.id=lab.htmlFor;input.type=key==='email'?'email':key==='telephone'?'tel':'url';input.placeholder=['email','telephone'].includes(key)?'':'https://…';div.append(lab,input);el('links').append(div);
 }
 function accept(data){const errors=validateConfig(data);if(errors.length)throw new Error(errors.join('\n'));config=data;dirty=false;formDirty=false;settingsDirty=false;render();show(0);status('Données chargées. Appliquez vos modifications, puis téléchargez le fichier.');}
 function render(){for(const id of ['choose','default']){el(id).replaceChildren();for(const [i,c] of config.chapitres.entries()){const o=document.createElement('option');o.value=id==='choose'?i:c.id;o.textContent=c.nom;el(id).append(o);}}el('club').value=config.club;el('logoFrance').value=config.logoFrance;el('demo').checked=config.demonstration;el('default').value=config.chapitreParDefaut;}
@@ -21,7 +21,7 @@ const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').re
 el('id').addEventListener('input',()=>{idTouched=el('id').value!=='';});
 el('nom').addEventListener('input',()=>{if(current<0&&!idTouched)el('id').value=slug(el('nom').value);});
 for(const k of ['latitude','longitude'])el(k).addEventListener('paste',e=>{const m=(e.clipboardData?.getData('text')||'').match(/^\s*\(?(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\)?\s*$/);if(!m)return;e.preventDefault();el('latitude').value=Number(m[1]).toFixed(2);el('longitude').value=Number(m[2]).toFixed(2);formDirty=true;});
-for(const k of Object.keys(linkNames))if(k!=='email')el('link-'+k).addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!/^[a-z][a-z0-9+.-]*:/i.test(v))e.target.value='https://'+v;});
+for(const k of Object.keys(linkNames))if(!['email','telephone'].includes(k))el('link-'+k).addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!/^[a-z][a-z0-9+.-]*:/i.test(v))e.target.value='https://'+v;});
 el('add').onclick=()=>{if(config&&mayLeave())show(-1);};
 el('chapter').onsubmit=e=>{e.preventDefault();if(!config)return;const chapter=current<0?{liens:{}}:structuredClone(config.chapitres[current]);for(const k of fields)chapter[k]=['latitude','longitude'].includes(k)?Number(el(k).value):el(k).value.trim();for(const k of Object.keys(linkNames))chapter.liens[k]=el('link-'+k).value.trim();const next=structuredClone(config);if(current<0)next.chapitres.push(chapter);else next.chapitres[current]=chapter;const errors=validateConfig(next);if(errors.length){status(errors.join('\n'));return;}config=next;dirty=true;const index=current<0?config.chapitres.length-1:current;renderKeep();show(index);status('Fiche appliquée au fichier de travail. Téléchargez puis envoyez le fichier sur GitHub pour publier.');};
 el('settings').onsubmit=e=>{e.preventDefault();if(!config)return;const next={...config,club:el('club').value.trim(),logoFrance:el('logoFrance').value.trim(),chapitreParDefaut:el('default').value,demonstration:el('demo').checked};const errors=validateConfig(next);if(errors.length){status(errors.join('\n'));return;}config=next;settingsDirty=false;dirty=true;status('Réglages appliqués. Téléchargez puis envoyez le fichier sur GitHub pour publier.');};

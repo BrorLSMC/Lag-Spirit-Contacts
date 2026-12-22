@@ -23,6 +23,7 @@ function validateConfig(config) {
       if(typeof value!=='string') {errors.push(label+key+' doit être du texte.');continue;}
       if(!value)continue;
       if(key==='email') {if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) errors.push(label+'adresse e-mail invalide.');}
+      else if(key==='telephone') {if(!/^\+?[\d\s.()-]+$/.test(value)||value.replace(/\D/g,'').length<4||value.replace(/\D/g,'').length>15) errors.push(label+'numéro de téléphone invalide (exemple : 06 12 34 56 78).');}
       else {try {const u=new URL(value);if(!['http:','https:'].includes(u.protocol)) throw new Error();}catch {errors.push(label+key+' : adresse complète https:// attendue.');}}
       if(!config.demonstration && /(^|[/.@])example\.(com|org|net)([/:]|$)/i.test(value)) errors.push(label+'remplacez le lien fictif '+key+' ou laissez-le vide avant de désactiver la démonstration.');
     }

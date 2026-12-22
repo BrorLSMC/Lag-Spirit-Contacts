@@ -2,7 +2,7 @@
 
 Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
 
-Version 1.0.1
+Version 1.1.0
 
 ## Publier depuis un téléphone (première fois)
 
@@ -49,7 +49,7 @@ Il est aussi possible de modifier `chapitres.json` directement sur GitHub (crayo
 | `latitude`, `longitude` | Point indicatif sur la carte de France métropolitaine. Utiliser le centre d'une ville ou d'une région, sans adresse de local. Nombres avec un point décimal. |
 | `accent` | Couleur au format `#d5b87d`. |
 | `slogan`, `description` | Textes de la fiche. |
-| `liens` | Site, boutique, réseaux, Linktree et e-mail. Chaîne vide `""` : bouton masqué. |
+| `liens` | Site, boutique, réseaux, Linktree, e-mail et téléphone (facultatif). Chaîne vide `""` : bouton masqué. |
 
 ## Ajouter un chapitre directement dans le JSON
 
@@ -71,7 +71,8 @@ Copier un objet existant dans la liste `chapitres`, séparer les objets par une 
     "tiktok": "",
     "youtube": "",
     "linktree": "",
-    "email": ""
+    "email": "",
+    "telephone": ""
   },
   "accent": "#d5b87d",
   "slogan": "Fort ensemble",
@@ -83,7 +84,7 @@ La nouvelle fiche, son point et son entrée dans la liste apparaissent automatiq
 
 ## Logos
 
-Envoyer le logo dans `assets/` via GitHub. Préférer un nom simple sans accent ni espace, par exemple `logo-nouveau-chapitre.png`. Renseigner exactement `assets/logo-nouveau-chapitre.png`. Respecter majuscules et minuscules. Un PNG transparent convient ; les logos de démonstration fournis ne sont pas tous des emblèmes officiels.
+Envoyer le logo dans `assets/` via GitHub. Préférer un nom simple sans accent ni espace, par exemple `logo-nouveau-chapitre.png`. Renseigner exactement `assets/logo-nouveau-chapitre.png`. Respecter majuscules et minuscules. Un PNG transparent convient. Les emblèmes `embleme-….png` viennent des pages officielles des chapitres (Facebook, et TikTok pour Hø-Nørr).
 
 ## Quitter le mode démonstration
 
