@@ -2,7 +2,7 @@
 
 Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
 
-Version 1.4.0
+Version 1.5.0
 
 ## Publier depuis un téléphone (première fois)
 
@@ -92,6 +92,10 @@ Envoyer le logo dans `assets/` via GitHub. Préférer un nom simple sans accent 
 1. Dans `gestion.html`, saisir les vrais liens de chaque chapitre.
 2. Toucher « Préparer la version réelle » : les liens fictifs restants sont vidés (boutons masqués), les emblèmes marqués « DÉMONSTRATION » sont remplacés par le logo du club et le mode démonstration est désactivé.
 3. Télécharger puis envoyer `chapitres.json` sur GitHub.
+
+## Vignette de partage
+
+WhatsApp et Facebook affichent `assets/partage.jpg` (1200 × 630) quand on partage le lien. Elle est commune à tous les chapitres. Pour la changer, remplacer ce fichier en gardant le même nom. Si le site change d'adresse, corriger aussi l'adresse dans les lignes `og:` de `index.html`.
 
 ## NFC et liens directs
 
