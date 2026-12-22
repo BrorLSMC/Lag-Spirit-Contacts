@@ -7,6 +7,7 @@
     {
       "id": "original",
       "nom": "Original",
+      "ville": "Ormesson-sur-Marne",
       "region": "Île-de-France",
       "logo": "assets/embleme-original.png",
       "longitude": 2.538,
@@ -29,6 +30,7 @@
     {
       "id": "ho-norr",
       "nom": "Hø-Nørr",
+      "ville": "Cambrai",
       "region": "Nord",
       "logo": "assets/embleme-ho-norr.png",
       "longitude": 3.235,
@@ -51,6 +53,7 @@
     {
       "id": "ariovistos",
       "nom": "Ariovistos",
+      "ville": "Strasbourg",
       "region": "Alsace",
       "logo": "assets/embleme-ariovistos.png",
       "longitude": 7.752,
@@ -73,6 +76,7 @@
     {
       "id": "city-of-popes",
       "nom": "City of Popes",
+      "ville": "Avignon",
       "region": "Vaucluse",
       "logo": "assets/embleme-city-of-popes.png",
       "longitude": 4.806,
@@ -95,6 +99,7 @@
     {
       "id": "ljonskar",
       "nom": "Ljønskar",
+      "ville": "Belfort",
       "region": "Franche-Comté",
       "logo": "assets/embleme-ljonskar.png",
       "longitude": 6.863,
@@ -117,6 +122,7 @@
     {
       "id": "solvkysten",
       "nom": "Sølvkysten",
+      "ville": "Bordeaux",
       "region": "Gironde",
       "logo": "assets/embleme-solvkysten.png",
       "longitude": -0.58,
@@ -139,6 +145,7 @@
     {
       "id": "noormannen",
       "nom": "Noormannen",
+      "ville": "Caen",
       "region": "Normandie",
       "logo": "assets/embleme-noormannen.png",
       "longitude": -0.37,
@@ -161,6 +168,7 @@
     {
       "id": "svadilfari",
       "nom": "Svadilfari",
+      "ville": "Beauvais",
       "region": "Oise",
       "logo": "assets/embleme-svadilfari.png",
       "longitude": 2.081,
@@ -183,6 +191,7 @@
     {
       "id": "seglarland",
       "nom": "Seglarland",
+      "ville": "La Rochelle",
       "region": "Charente-Maritime",
       "logo": "",
       "longitude": -1.15,

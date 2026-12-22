@@ -1,7 +1,7 @@
 'use strict';
 const el=id=>document.getElementById(id);
 const linkNames={site:'Site web',boutique:'Boutique',facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',linktree:'Linktree',email:'E-mail',telephone:'Téléphone (facultatif)'};
-const fields=['id','nom','region','logo','latitude','longitude','accent','slogan','description'];
+const fields=['id','nom','ville','region','logo','latitude','longitude','accent','slogan','description'];
 let config=null, current=-1, dirty=false, formDirty=false, settingsDirty=false, idTouched=false;
 const status=text=>el('status').textContent=text;
 for(const [key,label] of Object.entries(linkNames)){

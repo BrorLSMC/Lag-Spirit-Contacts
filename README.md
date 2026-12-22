@@ -2,7 +2,7 @@
 
 Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
 
-Version 1.3.2
+Version 1.4.0
 
 ## Publier depuis un téléphone (première fois)
 
@@ -48,6 +48,7 @@ Il est aussi possible de modifier `chapitres.json` directement sur GitHub (crayo
 | `logo` | Chemin relatif de l'image ou URL HTTPS. Vide : logo France. |
 | `latitude`, `longitude` | Point indicatif sur la carte de France métropolitaine. Utiliser le centre d'une ville ou d'une région, sans adresse de local. Nombres avec un point décimal. |
 | `accent` | Couleur au format `#d5b87d`. |
+| `ville` | Facultatif. Affichée dans l'aperçu de la carte et trouvée par la recherche. |
 | `slogan`, `description` | Textes de la fiche. |
 | `liens` | Site, boutique, réseaux, Linktree, e-mail et téléphone (facultatif). Chaîne vide `""` : bouton masqué. |
 

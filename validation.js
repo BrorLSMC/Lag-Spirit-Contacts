@@ -14,7 +14,7 @@ function validateConfig(config) {
     if(typeof c.id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.id)) errors.push(label+'identifiant en minuscules sans accent ni espace.');
     if(ids.has(c.id)) errors.push(label+'identifiant en double.'); ids.add(c.id);
     for(const key of ['nom','region']) if(typeof c[key]!=='string'||!c[key].trim()) errors.push(label+key+' obligatoire.');
-    for(const key of ['slogan','description','logo']) if(c[key]!==undefined&&typeof c[key]!=='string') errors.push(label+key+' doit être du texte.');
+    for(const key of ['ville','slogan','description','logo']) if(c[key]!==undefined&&typeof c[key]!=='string') errors.push(label+key+' doit être du texte.');
     if(!imageOK(c.logo||'')) errors.push(label+'logo : utilisez assets/ ou une adresse HTTP(S).');
     if(typeof c.latitude!=='number'||!Number.isFinite(c.latitude)||c.latitude<41||c.latitude>51.6 || typeof c.longitude!=='number'||!Number.isFinite(c.longitude)||c.longitude< -5.3||c.longitude>9.7) errors.push(label+'coordonnées attendues en France métropolitaine (latitude 41 à 51,6 ; longitude −5,3 à 9,7).');
     if(c.accent!==undefined && !/^#[0-9a-f]{6}$/i.test(c.accent)) errors.push(label+'couleur au format #d5b87d.');
