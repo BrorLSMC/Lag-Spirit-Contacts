@@ -2,7 +2,7 @@
 
 Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
 
-Version 1.5.0
+Version 1.6.0
 
 ## Publier depuis un téléphone (première fois)
 
@@ -93,9 +93,11 @@ Envoyer le logo dans `assets/` via GitHub. Préférer un nom simple sans accent 
 2. Toucher « Préparer la version réelle » : les liens fictifs restants sont vidés (boutons masqués), les emblèmes marqués « DÉMONSTRATION » sont remplacés par le logo du club et le mode démonstration est désactivé.
 3. Télécharger puis envoyer `chapitres.json` sur GitHub.
 
-## Vignette de partage
+## Vignettes de partage
 
-WhatsApp et Facebook affichent `assets/partage.jpg` (1200 × 630) quand on partage le lien. Elle est commune à tous les chapitres. Pour la changer, remplacer ce fichier en gardant le même nom. Si le site change d'adresse, corriger aussi l'adresse dans les lignes `og:` de `index.html`.
+Le bouton « Partager la fiche » envoie l'adresse `partage/identifiant/`. WhatsApp et Facebook y lisent la vignette du chapitre (emblème, nom, ville, slogan), puis la personne arrive sur la fiche. L'adresse seule du site affiche la vignette du club, `assets/partage.jpg`.
+
+Ces pages sont créées par `node generer-partage.cjs`, à relancer après un ajout ou un changement de nom, ville, slogan, texte ou logo. Tant que ce n'est pas fait, un nouveau chapitre fonctionne normalement et son bouton Partager envoie l'adresse directe de la fiche. Les adresses des puces NFC ne changent pas. Si le site change d'adresse, corriger les lignes `og:` de `index.html`, puis relancer la commande.
 
 ## NFC et liens directs
 
