@@ -179,6 +179,28 @@
       "accent": "#d4a9ab",
       "slogan": "Unis sur la route. Présents pour les autres.",
       "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+    },
+    {
+      "id": "seglarland",
+      "nom": "Seglarland",
+      "region": "Charente-Maritime",
+      "logo": "",
+      "longitude": -1.15,
+      "latitude": 46.16,
+      "liens": {
+        "site": "https://lagspiritmc.com/",
+        "boutique": "",
+        "facebook": "",
+        "instagram": "",
+        "tiktok": "",
+        "youtube": "",
+        "linktree": "",
+        "email": "",
+        "telephone": ""
+      },
+      "accent": "#d5b87d",
+      "slogan": "Unis sur la route. Présents pour les autres.",
+      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
     }
   ]
 }
