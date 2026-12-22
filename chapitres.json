@@ -9,8 +9,8 @@
       "nom": "Original",
       "region": "Île-de-France",
       "logo": "assets/embleme-original.png",
-      "longitude": 2.35,
-      "latitude": 48.85,
+      "longitude": 2.538,
+      "latitude": 48.786,
       "liens": {
         "site": "https://lagspiritmc.com/chapitre/original/",
         "boutique": "https://lag-spirit-mc-original.sumupstore.com/",
@@ -23,16 +23,16 @@
         "telephone": ""
       },
       "accent": "#cfb575",
-      "slogan": "Unis sur la route. Présents pour les autres.",
-      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+      "slogan": "Là où tout a commencé.",
+      "description": "Le chapitre fondateur, en Île-de-France. Devant le portail des écoles, contre le harcèlement."
     },
     {
       "id": "ho-norr",
       "nom": "Hø-Nørr",
       "region": "Nord",
       "logo": "assets/embleme-ho-norr.png",
-      "longitude": 3.06,
-      "latitude": 50.63,
+      "longitude": 3.235,
+      "latitude": 50.176,
       "liens": {
         "site": "https://lagspiritmc.com/chapitre/ho-norr/",
         "boutique": "",
@@ -45,16 +45,16 @@
         "telephone": ""
       },
       "accent": "#93ab98",
-      "slogan": "Unis sur la route. Présents pour les autres.",
-      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+      "slogan": "Le Nord ne détourne pas le regard.",
+      "description": "Présents dans tout le Nord. Face au harcèlement, on accompagne l’enfant jusqu’à l’école."
     },
     {
       "id": "ariovistos",
       "nom": "Ariovistos",
       "region": "Alsace",
       "logo": "assets/embleme-ariovistos.png",
-      "longitude": 7.55,
-      "latitude": 48.25,
+      "longitude": 7.752,
+      "latitude": 48.573,
       "liens": {
         "site": "https://lagspiritmc.com/chapitre/ariovistos/",
         "boutique": "",
@@ -67,16 +67,16 @@
         "telephone": ""
       },
       "accent": "#b4c8d6",
-      "slogan": "Unis sur la route. Présents pour les autres.",
-      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+      "slogan": "Présents. Et on revient.",
+      "description": "En Alsace, devant l’école autant de fois qu’il le faut, jusqu’à ce que le harcèlement cesse."
     },
     {
       "id": "city-of-popes",
       "nom": "City of Popes",
       "region": "Vaucluse",
       "logo": "assets/embleme-city-of-popes.png",
-      "longitude": 4.81,
-      "latitude": 43.95,
+      "longitude": 4.806,
+      "latitude": 43.949,
       "liens": {
         "site": "https://lagspiritmc.com/chapitre/city-of-popes/",
         "boutique": "",
@@ -89,16 +89,16 @@
         "telephone": ""
       },
       "accent": "#eab779",
-      "slogan": "Unis sur la route. Présents pour les autres.",
-      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+      "slogan": "D’Avignon aux villages, unis.",
+      "description": "Une présence dans tout le Vaucluse, pour qu’aucun enfant harcelé ne reste seul."
     },
     {
       "id": "ljonskar",
       "nom": "Ljønskar",
       "region": "Franche-Comté",
       "logo": "assets/embleme-ljonskar.png",
-      "longitude": 6.86,
-      "latitude": 47.64,
+      "longitude": 6.863,
+      "latitude": 47.638,
       "liens": {
         "site": "https://lagspiritmc.com/chapitre/ljonskar/",
         "boutique": "",
@@ -111,8 +111,8 @@
         "telephone": ""
       },
       "accent": "#d5b87d",
-      "slogan": "Unis sur la route. Présents pour les autres.",
-      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+      "slogan": "Quand l’école ne suffit plus.",
+      "description": "Huitième chapitre du club, à Belfort et alentour. On escorte ceux qu’on harcèle."
     },
     {
       "id": "solvkysten",
@@ -133,16 +133,16 @@
         "telephone": ""
       },
       "accent": "#94c4c0",
-      "slogan": "Unis sur la route. Présents pour les autres.",
-      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+      "slogan": "De Bordeaux au dernier village.",
+      "description": "Toute la Gironde, sans compter les kilomètres, pour escorter un enfant jusqu’à son école."
     },
     {
       "id": "noormannen",
       "nom": "Noormannen",
       "region": "Normandie",
       "logo": "assets/embleme-noormannen.png",
-      "longitude": 0.5,
-      "latitude": 49.6,
+      "longitude": -0.37,
+      "latitude": 49.183,
       "liens": {
         "site": "https://lagspiritmc.com/chapitre/noormannen/",
         "boutique": "",
@@ -155,16 +155,16 @@
         "telephone": ""
       },
       "accent": "#a4accf",
-      "slogan": "Unis sur la route. Présents pour les autres.",
-      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+      "slogan": "Rendre visible ce qu’on tait.",
+      "description": "En Normandie, une fraternité engagée contre le harcèlement et le décrochage scolaire."
     },
     {
       "id": "svadilfari",
       "nom": "Svadilfari",
       "region": "Oise",
       "logo": "assets/embleme-svadilfari.png",
-      "longitude": 2.2,
-      "latitude": 49.45,
+      "longitude": 2.081,
+      "latitude": 49.43,
       "liens": {
         "site": "https://lagspiritmc.com/chapitre/svadilfari/",
         "boutique": "",
@@ -177,8 +177,8 @@
         "telephone": ""
       },
       "accent": "#d4a9ab",
-      "slogan": "Unis sur la route. Présents pour les autres.",
-      "description": "Une équipe, un territoire, une même fraternité. Retrouvez nos réseaux et prenez contact avec le chapitre."
+      "slogan": "Quand les portes se ferment, on arrive.",
+      "description": "Beauvais, Creil, Compiègne : aux côtés des familles de l’Oise qui ont déjà tout essayé."
     },
     {
       "id": "seglarland",
