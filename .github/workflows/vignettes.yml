@@ -4,7 +4,7 @@ name: Vignettes de partage
 on:
   push:
     branches: [main]
-    paths: ['chapitres*.json', 'assets/**', 'generer-partage.cjs', '.github/workflows/vignettes.yml']
+    paths: ['chapitres*.json', 'assets/**', 'generer-partage.cjs', 'titres.js', '.github/workflows/vignettes.yml']
   workflow_dispatch:
 permissions:
   contents: write

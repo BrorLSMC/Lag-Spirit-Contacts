@@ -2,7 +2,7 @@
 
 Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
 
-Version 1.10.0
+Version 1.11.0
 
 ## Publier depuis un téléphone (première fois)
 
@@ -100,6 +100,10 @@ Envoyer le logo dans `assets/` via GitHub. Préférer un nom simple sans accent 
 Le bouton « Partager la fiche » envoie l'adresse `partage/identifiant/`. WhatsApp et Facebook y lisent la vignette du chapitre (emblème, nom, ville, slogan), puis la personne arrive sur la fiche. L'adresse seule du site affiche la vignette du club, `assets/partage.jpg`.
 
 Ces pages se refont toutes seules : après chaque envoi de `chapitres.json` ou d'un logo, GitHub lance `.github/workflows/vignettes.yml`, qui recrée les vignettes changées et republie le site. En cas d'échec, GitHub envoie un e-mail ; le détail est dans l'onglet « Actions ». Le bouton Partager envoie l'adresse directe de la fiche tant que la vignette n'existe pas. Les adresses des puces NFC ne changent pas. Si le site change d'adresse, corriger les lignes `og:` de `index.html`, puis relancer « Vignettes de partage » dans « Actions ».
+
+## Lettres du club
+
+Les noms des chapitres et les titres sont des dessins (`titres.js`), faits avec la police des patchs. Le fichier de la police, protégé, n'est volontairement pas dans ce dépôt public. Un nouveau chapitre, ou un nom modifié, s'affiche dans la police habituelle du site tant que son dessin n'a pas été ajouté.
 
 ## QR code
 
