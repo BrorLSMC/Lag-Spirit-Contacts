@@ -2,7 +2,7 @@
 
 Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
 
-Version 1.1.1
+Version 1.2.0
 
 ## Publier depuis un téléphone (première fois)
 
@@ -39,7 +39,6 @@ Il est aussi possible de modifier `chapitres.json` directement sur GitHub (crayo
 | Champ | Utilisation |
 | --- | --- |
 | `demonstration` | `true` : les liens ouvrent une présentation ; `false` : les liens fonctionnent réellement. |
-| `chapitreParDefaut` | Identifiant du chapitre affiché à l'ouverture sans `#`. |
 | `club` | Nom du club dans la configuration. |
 | `logoFrance` | Logo de repli, par exemple `assets/logo-france.png`. |
 | `chapitres` | Liste des chapitres. L'ordre est celui de la liste à l'écran. |
@@ -97,7 +96,7 @@ Envoyer le logo dans `assets/` via GitHub. Préférer un nom simple sans accent 
 Lien d'une fiche : `https://brorlsmc.github.io/Lag-Spirit-Contacts/#ljonskar`.
 Carte : `https://brorlsmc.github.io/Lag-Spirit-Contacts/#carte`.
 
-Utiliser l'adresse réelle du site déjà diffusée. Les puces restent valables si l'adresse du site, le chemin du fichier et l'identifiant restent les mêmes. Changer seulement le nom affiché, les liens ou le logo ne change pas l'adresse de la fiche. Un identifiant supprimé ou inconnu renvoie au chapitre par défaut.
+Utiliser l'adresse réelle du site déjà diffusée. Les puces restent valables si l'adresse du site, le chemin du fichier et l'identifiant restent les mêmes. Changer seulement le nom affiché, les liens ou le logo ne change pas l'adresse de la fiche. L'adresse sans rien à la fin, ou avec un identifiant supprimé ou inconnu, ouvre la carte.
 
 ## Vérification locale facultative
 

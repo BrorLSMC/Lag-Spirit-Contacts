@@ -3,7 +3,7 @@ function validateConfig(config) {
   const errors=[];
   if (!config || typeof config!=='object' || Array.isArray(config)) return ['La configuration doit être un objet JSON.'];
   if(typeof config.demonstration!=='boolean') errors.push('demonstration doit valoir true ou false.');
-  for(const key of ['club','logoFrance','chapitreParDefaut']) if(typeof config[key]!=='string'||!config[key].trim()) errors.push(key+' est obligatoire.');
+  for(const key of ['club','logoFrance']) if(typeof config[key]!=='string'||!config[key].trim()) errors.push(key+' est obligatoire.');
   const imageOK=value=>typeof value==='string' && (value==='' || /^https?:\/\//i.test(value) || /^(?:\.\/)?assets\/[a-zA-Z0-9_./-]+$/.test(value) && !value.includes('..'));
   if(!imageOK(config.logoFrance)) errors.push('Le logo France doit être un chemin assets/ ou une adresse HTTP(S).');
   if(!Array.isArray(config.chapitres)||!config.chapitres.length) return [...errors,'Ajoutez au moins un chapitre.'];
@@ -28,7 +28,6 @@ function validateConfig(config) {
       if(!config.demonstration && /(^|[/.@])example\.(com|org|net)([/:]|$)/i.test(value)) errors.push(label+'remplacez le lien fictif '+key+' ou laissez-le vide avant de désactiver la démonstration.');
     }
   }
-  if(!ids.has(config.chapitreParDefaut)) errors.push('Le chapitre par défaut ne correspond à aucun identifiant.');
   return errors;
 }
 if(typeof module!=='undefined') module.exports={validateConfig};
