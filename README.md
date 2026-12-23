@@ -2,7 +2,7 @@
 
 Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
 
-Version 1.12.0
+Version 1.12.1
 
 ## Publier depuis un téléphone (première fois)
 
@@ -52,7 +52,7 @@ Il est aussi possible de modifier `chapitres.json` directement sur GitHub (crayo
 | `accent` | Couleur au format `#d5b87d`. |
 | `ville` | Facultatif. Ville et département, par exemple `Beauvais (60)`. Affichée sous le nom du chapitre, dans l'aperçu de la carte et sur la vignette ; trouvée par la recherche. Vide : la région est affichée. |
 | `slogan`, `description` | Textes de la fiche. |
-| `liens` | Site, boutique, réseaux, Linktree, e-mail et téléphone (facultatif). Chaîne vide `""` : bouton masqué. |
+| `liens` | Site, boutique, réseaux, Linktree, e-mail et téléphone. Chaîne vide `""` : bouton masqué. |
 
 ## Ajouter un chapitre directement dans le JSON
 
