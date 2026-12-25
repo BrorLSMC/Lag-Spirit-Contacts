@@ -2,7 +2,7 @@
 
 Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
 
-Version 1.13.0
+Version 1.14.0
 
 ## Publier depuis un téléphone (première fois)
 
