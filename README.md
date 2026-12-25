@@ -2,7 +2,7 @@
 
 Ce dossier contient le site, ses logos et ses données séparées. Aucun abonnement, base de données ou clé d'accès n'est nécessaire. Les modifications sont publiées via le dépôt GitHub.
 
-Version 1.12.1
+Version 1.13.0
 
 ## Publier depuis un téléphone (première fois)
 
@@ -22,19 +22,14 @@ Si une page GitHub s'affiche mal, activer « Version pour ordinateur » dans le 
 
 ## Modifier ou ajouter un chapitre
 
-1. Ouvrir `https://brorlsmc.github.io/Lag-Spirit-Contacts/gestion.html` et la recharger pour partir de la dernière version.
-2. Choisir un chapitre, ou « Ajouter un chapitre ». Remplir, puis « Appliquer la fiche ».
-3. « Télécharger chapitres.json ». **À ce stade, le site n'est pas encore modifié.**
-4. « Envoyer chapitres.json sur GitHub », choisir le fichier, puis « Commit changes ».
-5. Attendre 3 à 5 minutes et recharger le site. La fiche, la carte, la liste et la vignette de partage sont à jour.
+1. Ouvrir `https://brorlsmc.github.io/Lag-Spirit-Contacts/gestion.html` et toucher le chapitre, ou « + Nouveau chapitre ».
+2. Modifier, puis « Publier ».
+3. « Ouvrir GitHub » : tout est déjà écrit. Toucher « Commit changes », puis encore « Commit changes ».
+4. Attendre 3 à 5 minutes. La fiche, la carte, la liste et la vignette de partage sont à jour.
 
-Si le téléphone a nommé le fichier `chapitres (1).json`, il peut être envoyé tel quel : GitHub le range à la place de `chapitres.json`.
+La page n'a aucun accès au site : sans compte GitHub autorisé, rien n'est publié. Elle envoie seulement les cases changées dans `modifications/` ; GitHub les applique à `chapitres.json`, puis efface ce fichier. Une modification invalide est refusée et signalée par e-mail, sans toucher au site.
 
 **Annuler une erreur :** sur GitHub, ouvrir `chapitres.json`, puis « History », ouvrir la version précédente, copier son contenu et le remettre avec le crayon.
-
-Le formulaire est public, mais il n'a aucun accès au compte GitHub : seules les personnes autorisées sur le dépôt peuvent publier. Ne jamais y saisir de mot de passe, de clé ou de donnée privée. Si plusieurs personnes modifient les données, se coordonner : envoyer un ancien fichier écrase les changements récents.
-
-Il est aussi possible de modifier `chapitres.json` directement sur GitHub (crayon). Respecter les guillemets et les virgules : un fichier mal formé empêche tout le site de s'afficher.
 
 ## Champs du fichier
 
@@ -87,13 +82,7 @@ La nouvelle fiche, son point et son entrée dans la liste apparaissent automatiq
 
 ## Logos
 
-Envoyer le logo dans `assets/` via GitHub. Préférer un nom simple sans accent ni espace, par exemple `logo-nouveau-chapitre.png`. Renseigner exactement `assets/logo-nouveau-chapitre.png`. Respecter majuscules et minuscules. Un PNG transparent convient. Les emblèmes `embleme-….png` viennent des pages officielles des chapitres (Facebook, et TikTok pour Hø-Nørr).
-
-## Quitter le mode démonstration
-
-1. Dans `gestion.html`, saisir les vrais liens de chaque chapitre.
-2. Toucher « Préparer la version réelle » : les liens fictifs restants sont vidés (boutons masqués), les emblèmes marqués « DÉMONSTRATION » sont remplacés par le logo du club et le mode démonstration est désactivé.
-3. Télécharger puis envoyer `chapitres.json` sur GitHub.
+Sur la page de gestion, toucher le chapitre puis « Changer le logo » et choisir l'image. Elle est mise au carré sur fond noir et enregistrée sous le bon nom ; il reste à l'envoyer sur GitHub avec le bouton proposé. Sans logo, la fiche affiche celui du club.
 
 ## Vignettes de partage
 
@@ -127,7 +116,8 @@ Si Node.js est installé, `node verifier.cjs` contrôle le fichier et les chemin
 - `index.html` : présentation du site.
 - `chapitres.json` : données à modifier.
 - `assets/` : images.
-- `gestion.html`, `gestion.js` : formulaire facultatif de préparation des données.
+- `gestion.html`, `gestion.js` : page de gestion des chapitres.
+- `appliquer-modifs.cjs` : applique les changements envoyés par la page de gestion.
 - `validation.js` : contrôles partagés.
 - `verifier.cjs` : vérification locale facultative.
 - `LICENCE-CARTE.txt` : attribution de la carte, à conserver.

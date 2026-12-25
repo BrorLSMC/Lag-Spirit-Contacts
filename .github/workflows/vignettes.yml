@@ -1,10 +1,10 @@
-# Après chaque envoi de chapitres.json ou d'un logo : refait les vignettes de partage, puis republie le site.
+# Après chaque envoi (page de gestion, chapitres.json ou logo) : applique le changement, refait les vignettes de partage, puis republie le site.
 # Aucun mot de passe ni clé : GitHub donne au programme un accès temporaire, limité à ce dépôt.
 name: Vignettes de partage
 on:
   push:
     branches: [main]
-    paths: ['chapitres*.json', 'assets/**', 'generer-partage.cjs', 'titres.js', '.github/workflows/vignettes.yml']
+    paths: ['chapitres*.json', 'modifications/**', 'assets/**', 'generer-partage.cjs', 'titres.js', '.github/workflows/vignettes.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,6 +23,8 @@ jobs:
           fetch-depth: 0
       - name: Ranger le fichier envoyé
         run: node ranger-envoi.cjs
+      - name: Appliquer les modifications
+        run: node appliquer-modifs.cjs
       - name: Refaire les vignettes
         run: node generer-partage.cjs
       - name: Enregistrer et republier
@@ -33,7 +35,9 @@ jobs:
           if git diff --cached --quiet; then echo "Rien à changer."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Vignettes de partage mises à jour"
+          git commit -m "Site mis à jour automatiquement"
           git pull --rebase origin main
           git push origin HEAD:main
           gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Signaler une modification refusée
+        run: if [ -f "$RUNNER_TEMP/refus" ]; then echo "Une modification a été refusée, voir plus haut."; exit 1; fi
